@@ -1,5 +1,12 @@
 # Proton-JE-GE
 
+> [!Important]
+> Proton-JE-GE is no longer updated. GE-Proton has all of its fixes since
+> [GE-Proton11-13](https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton11-13), so use
+> [GE-Proton](https://github.com/GloriousEggroll/proton-ge-custom/releases) itself. The last release is
+> `proton-je-ge-11-12-2`, on GE-Proton11-12; it stays available here and gets no updates. The text below describes
+> that release.
+
 GloriousEggroll's GE-Proton with Wine fixes that are pending upstream and that no GE-Proton release has yet, for what
 GE adds on top of Valve's Proton, FSR 4 first of all ([Enabling FSR 4](#enabling-fsr-4) below:
 `PROTON_FSR4_UPGRADE=1 %command%`). It began by carrying the fixes of

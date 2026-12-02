@@ -1,9 +1,12 @@
 ---
 name: mark-latest
-description: Make a Proton-JE-GE release that the user has run a game on the one to use. Confirm it is GitHub's latest release, demote the earlier releases to pre-release, make sure Steam's "Proton-JE-GE Latest" tool holds it, and check which tools Steam's mappings name. Run with an older tag, it takes that release back when a newer one breaks a game. Use when asked to make a release the latest, promote it, mark older releases as pre-release, retire or roll back a release, update Proton-JE-GE Latest, or set Steam's default to Proton-JE-GE.
+description: Proton-JE-GE is no longer updated (since 2026-12-02, GE-Proton has all of its fixes); only when the user asks to revive it. Make a Proton-JE-GE release that the user has run a game on the one to use. Confirm it is GitHub's latest release, demote the earlier releases to pre-release, make sure Steam's "Proton-JE-GE Latest" tool holds it, and check which tools Steam's mappings name. Run with an older tag, it takes that release back when a newer one breaks a game. Use when asked to make a release the latest, promote it, mark older releases as pre-release, retire or roll back a release, update Proton-JE-GE Latest, or set Steam's default to Proton-JE-GE.
 ---
 
 # Mark a Proton-JE-GE release as the latest
+
+> Proton-JE-GE is no longer updated (decided 2026-12-02): GE-Proton11-13 and later have all of its fixes, and the
+> last release is `proton-je-ge-11-12-2`. Run this only when the user asks to revive Proton-JE-GE.
 
 Argument: the release tag, default the newest one (`gh release list -R proton-je/proton-je-ge --limit 1`). The clone
 has two remotes, so every `gh` command names `-R proton-je/proton-je-ge`.

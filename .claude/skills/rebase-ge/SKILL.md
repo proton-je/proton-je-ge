@@ -1,9 +1,12 @@
 ---
 name: rebase-ge
-description: Rebase Proton-JE-GE onto the newest GE-Proton release, check, build and test the Proton-JE patches on it locally, tag it so GitHub Actions builds and publishes the release, then verify the release and install it as "Proton-JE-GE Latest". Use when GloriousEggroll publishes a new GE-Proton, or when asked to update, rebase, re-tag, rebuild or install a new Proton-JE-GE release.
+description: Proton-JE-GE is no longer updated (since 2026-12-02, GE-Proton has all of its fixes); only when the user asks to revive it. Rebase Proton-JE-GE onto the newest GE-Proton release, check, build and test the Proton-JE patches on it locally, tag it so GitHub Actions builds and publishes the release, then verify the release and install it as "Proton-JE-GE Latest". Use when GloriousEggroll publishes a new GE-Proton, or when asked to update, rebase, re-tag, rebuild or install a new Proton-JE-GE release.
 ---
 
 # A new Proton-JE-GE release on a new GE-Proton
+
+> Proton-JE-GE is no longer updated (decided 2026-12-02): GE-Proton11-13 and later have all of its fixes, and the
+> last release is `proton-je-ge-11-12-2`. Run this only when the user asks to revive Proton-JE-GE.
 
 Layout: `~/repos/proton-je-ge` is proton-je/proton-je-ge, a GitHub fork of GloriousEggroll/proton-ge-custom under an
 org, because GitHub allows one fork per owner in a fork network and jegglest/proton-je is already in this one. Remotes:
