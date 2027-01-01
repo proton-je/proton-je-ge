@@ -72,10 +72,16 @@ An older server without the request still works (the failure is treated as
 “not kept”); a real allocation/protocol failure closes the received fd and
 fails the wait instead of silently losing the mutex.
 
-The patch was checked through `wine-prep.sh` (all pending patches apply and
-`check-proton-je-patches.sh` passes) and `build-wine.sh` (64- and 32-bit ntdll,
-wineserver and the probes build). Runtime tests were not run here because no
-matching stock tool directory is installed.
+The patch was checked through GE's Wine patching on master `ccabbc89`
+(Wine `1d4d61c6`): it applies with offsets only, `git apply -R --check`
+passes, and `build-wine.sh` builds 64- and 32-bit ntdll, wineserver and the
+probes. `run-tests.sh` with those ntdll and wineserver swapped into
+GE-Proton11-20 passes, 64- and 32-bit: `ntdll:sync` and `kernel32:sync` 0
+failures, `kernel32:thread` 0 failures, `mutex_abandon close` and `waitall`
+0 failed steps, `inproc_cache` OK, `raced_wake` 0 stale alerts and 0 early
+returns, `cs_leave` all returned, `killed_thread_stacks` at most +1
+allocation, and `thread_init_kill` 4000 kills with 0 create errors, 0 hang
+and fds +0.
 
 The model also shows why patch 4 alone is not sufficient: its
 `prune_orphan_mutexes()` sees `EOWNERDEAD`/`owner=0` after `MUTEX_KILL` and drops
