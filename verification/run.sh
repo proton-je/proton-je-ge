@@ -75,6 +75,9 @@ run_case mutex-old-uncached-safety   ntsync_mutex.pml "-DOLD_CLOSE_KEEP -DUNCACH
 run_case mutex-old-uncached-handoff  ntsync_mutex.pml "-DOLD_CLOSE_KEEP -DUNCACHED" eventual_handoff 1
 run_case mutex-no-patch5-safety      ntsync_mutex.pml "-DNO_PATCH5" safety 1
 run_case mutex-no-patch4-safety      ntsync_mutex.pml "-DNO_PATCH4" safety 1
+run_case mutex-cleanup-fixed-records ntsync_cleanup.pml "" no_records_after_all_dead 0
+run_case mutex-cleanup-fixed-dead    ntsync_cleanup.pml "" no_dead_user_records 0
+run_case mutex-cleanup-old-records   ntsync_cleanup.pml "-DNO_TID_CLEANUP" no_records_after_all_dead 1
 
 # Killed thread stack queue (bug 60712)
 run_case killed-fixed-safety         killed_threads.pml "" no_double_queue_or_free 0

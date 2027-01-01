@@ -10,6 +10,9 @@ ok    mutex-old-uncached-safety: counterexample found (1 error(s) as expected)
 ok    mutex-old-uncached-handoff: counterexample found (1 error(s) as expected)
 ok    mutex-no-patch5-safety: counterexample found (1 error(s) as expected)
 ok    mutex-no-patch4-safety: counterexample found (1 error(s) as expected)
+ok    mutex-cleanup-fixed-records: 0 errors
+ok    mutex-cleanup-fixed-dead: 0 errors
+ok    mutex-cleanup-old-records: counterexample found (1 error(s) as expected)
 ok    killed-fixed-safety: 0 errors
 ok    killed-fixed-liveness: 0 errors
 ok    killed-old-safety: counterexample found (1 error(s) as expected)
