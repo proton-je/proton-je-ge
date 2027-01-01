@@ -1,0 +1,20 @@
+ok    stale-fixed-no-alert: 0 errors
+ok    stale-fixed-progress: 0 errors
+ok    stale-old-no-alert: counterexample found (1 error(s) as expected)
+ok    stale-old-progress: counterexample found (1 error(s) as expected)
+ok    mutex-fixed-cached-safety: 0 errors
+ok    mutex-fixed-cached-handoff: 0 errors
+ok    mutex-fixed-uncached-safety: 0 errors
+ok    mutex-fixed-uncached-handoff: 0 errors
+ok    mutex-old-uncached-safety: counterexample found (1 error(s) as expected)
+ok    mutex-old-uncached-handoff: counterexample found (1 error(s) as expected)
+ok    mutex-no-patch5-safety: counterexample found (1 error(s) as expected)
+ok    mutex-no-patch4-safety: counterexample found (1 error(s) as expected)
+ok    killed-fixed-safety: 0 errors
+ok    killed-fixed-liveness: 0 errors
+ok    killed-old-safety: counterexample found (1 error(s) as expected)
+ok    request-status-fixed: 0 errors
+ok    request-status-old: counterexample found (1 error(s) as expected)
+ok    presenter-fixed: 0 errors
+ok    presenter-old: counterexample found (1 error(s) as expected)
+all cases passed
