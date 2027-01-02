@@ -83,16 +83,24 @@ syncs (the failure is treated as “not kept”); a real allocation/protocol
 failure closes the received fd and fails the wait instead of silently losing
 the mutex.
 
+The PR #1200 review found two bugs in the client-side bookkeeping, now fixed:
+`add_inproc_sync_user()` kept an unused `count` (ntdll builds with
+`-O2 -Wall -Werror`), and `remove_inproc_sync_user()` read and cleared the
+serial before its compare-exchange, so a close racing with the last user
+could lose the serial and never release the server record. The serial is read
+only once the slot is `READY`, `add_inproc_sync_user()` resets it before
+reusing the slot, and `claimed` is initialised for GCC's maybe-uninitialized
+warning.
+
 The patch was checked through GE's Wine patching on master `ccabbc89`
-(Wine `1d4d61c6`): it applies with offsets only, `git apply -R --check`
-passes, and `build-wine.sh` builds 64- and 32-bit ntdll, wineserver and the
-probes. `run-tests.sh` with those ntdll and wineserver swapped into
-GE-Proton11-20 passes, 64- and 32-bit: `ntdll:sync` and `kernel32:sync` 0
-failures, `kernel32:thread` 0 failures, `mutex_abandon close` and `waitall`
-0 failed steps, `inproc_cache` OK, `raced_wake` 0 stale alerts and 0 early
-returns, `cs_leave` all returned, `killed_thread_stacks` at most +1
-allocation, and `thread_init_kill` 4000 kills with 0 create errors, 0 hang
-and fds +0.
+(Wine `1d4d61c6`): it applies with offsets only and `git apply -R --check`
+passes. A full `make redist` build with `-O2 -Wall -Werror` succeeds and is
+installed locally as `Proton-JE-GE Local`; `run-tests.sh` on that build
+passes, 64- and 32-bit: `ntdll:sync` and `kernel32:sync` 0 failures,
+`kernel32:thread` 0 failures, `mutex_abandon close` and `waitall` 0 failed
+steps, `inproc_cache` OK, `raced_wake` 0 stale alerts and 0 early returns,
+`cs_leave` all returned, `killed_thread_stacks` at most +1 allocation, and
+`thread_init_kill` 4000 kills with 0 create errors, 0 hang and fds +0.
 
 The model also shows why patch 4 alone is not sufficient: its
 `prune_orphan_mutexes()` sees `EOWNERDEAD`/`owner=0` after `MUTEX_KILL` and drops
